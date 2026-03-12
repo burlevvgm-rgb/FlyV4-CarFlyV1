@@ -1,0 +1,672 @@
+local main=Instance.new("ScreenGui")
+local Frame=Instance.new("Frame")
+local onof=Instance.new("TextButton")
+local TextLabel=Instance.new("TextLabel")
+local plus=Instance.new("TextButton")
+local speed=Instance.new("TextLabel")
+local mine=Instance.new("TextButton")
+local close=Instance.new("TextButton")
+local mini=Instance.new("TextButton")
+local mini2=Instance.new("TextButton")
+
+-- Car Fly элементы
+local CarFrame=Instance.new("Frame")
+local CarTitle=Instance.new("TextLabel")
+local CarInner=Instance.new("Frame")
+local CarSpeed=Instance.new("TextBox")
+local CarMinus=Instance.new("TextButton")
+local CarPlus=Instance.new("TextButton")
+local CarFly=Instance.new("TextButton")
+
+main.Parent=game.Players.LocalPlayer:WaitForChild("PlayerGui")
+main.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+main.ResetOnSpawn=false
+
+Frame.Parent=main
+Frame.BackgroundColor3=Color3.fromRGB(18,18,22)
+Frame.Position=UDim2.new(0.1,0,0.3,0)
+Frame.Size=UDim2.new(0,280,0,200)
+Frame.Active=true
+Frame.Draggable=true
+
+local FC=Instance.new("UICorner")
+FC.Parent=Frame
+FC.CornerRadius=UDim.new(0,16)
+
+local FS=Instance.new("UIStroke")
+FS.Parent=Frame
+FS.Color=Color3.fromRGB(80,180,255)
+FS.Thickness=1.5
+
+local Top=Instance.new("Frame")
+Top.Parent=Frame
+Top.BackgroundColor3=Color3.fromRGB(25,25,35)
+Top.Size=UDim2.new(1,0,0,50)
+
+local TC=Instance.new("UICorner")
+TC.Parent=Top
+TC.CornerRadius=UDim.new(0,16)
+
+TextLabel.Parent=Top
+TextLabel.BackgroundTransparency=1
+TextLabel.Position=UDim2.new(0,15,0,5)
+TextLabel.Size=UDim2.new(0,200,0,20)
+TextLabel.Font=Enum.Font.GothamBold
+TextLabel.Text="Kernel Scripts"
+TextLabel.TextColor3=Color3.fromRGB(255,255,255)
+TextLabel.TextSize=18
+TextLabel.TextXAlignment=Enum.TextXAlignment.Left
+
+local Sub=Instance.new("TextLabel")
+Sub.Parent=Top
+Sub.BackgroundTransparency=1
+Sub.Position=UDim2.new(0,15,0,25)
+Sub.Size=UDim2.new(0,200,0,15)
+Sub.Font=Enum.Font.Gotham
+Sub.Text="FLY V4 + CAR FLY V1"
+Sub.TextColor3=Color3.fromRGB(150,200,255)
+Sub.TextSize=12
+Sub.TextXAlignment=Enum.TextXAlignment.Left
+
+local Cont=Instance.new("Frame")
+Cont.Parent=Frame
+Cont.BackgroundTransparency=1
+Cont.Position=UDim2.new(0,10,0,60)
+Cont.Size=UDim2.new(1,-20,0,60)
+
+local FlyLabel=Instance.new("TextLabel")
+FlyLabel.Parent=Cont
+FlyLabel.BackgroundTransparency=1
+FlyLabel.Size=UDim2.new(1,0,0,15)
+FlyLabel.Font=Enum.Font.GothamBold
+FlyLabel.Text="FLY V4"
+FlyLabel.TextColor3=Color3.fromRGB(150,200,255)
+FlyLabel.TextSize=12
+FlyLabel.TextXAlignment=Enum.TextXAlignment.Left
+
+-- Контейнер для кнопок + и -
+local SpeedButtons=Instance.new("Frame")
+SpeedButtons.Parent=Cont
+SpeedButtons.BackgroundTransparency=1
+SpeedButtons.Position=UDim2.new(0,0,0,20)
+SpeedButtons.Size=UDim2.new(0,105,0,30)
+
+-- Кнопка минус
+mine.Parent=SpeedButtons
+mine.BackgroundColor3=Color3.fromRGB(255,150,50)
+mine.Position=UDim2.new(0,0,0,0)
+mine.Size=UDim2.new(0,30,1,0)
+mine.Font=Enum.Font.GothamBold
+mine.Text="-"
+mine.TextColor3=Color3.fromRGB(255,255,255)
+mine.TextSize=20
+
+local mineC=Instance.new("UICorner")
+mineC.Parent=mine
+mineC.CornerRadius=UDim.new(0,8)
+
+-- Индикатор скорости (рядом с +)
+speed.Parent=SpeedButtons
+speed.BackgroundColor3=Color3.fromRGB(30,30,40)
+speed.Position=UDim2.new(0,35,0,0)
+speed.Size=UDim2.new(0,35,1,0)
+speed.Font=Enum.Font.GothamBold
+speed.Text="1"
+speed.TextColor3=Color3.fromRGB(255,255,255)
+speed.TextSize=16
+
+local speedC=Instance.new("UICorner")
+speedC.Parent=speed
+speedC.CornerRadius=UDim.new(0,8)
+
+local speedS=Instance.new("UIStroke")
+speedS.Parent=speed
+speedS.Color=Color3.fromRGB(150,100,255)
+speedS.Thickness=1
+
+-- Кнопка плюс
+plus.Parent=SpeedButtons
+plus.BackgroundColor3=Color3.fromRGB(150,100,255)
+plus.Position=UDim2.new(0,75,0,0)
+plus.Size=UDim2.new(0,30,1,0)
+plus.Font=Enum.Font.GothamBold
+plus.Text="+"
+plus.TextColor3=Color3.fromRGB(255,255,255)
+plus.TextSize=20
+
+local plusC=Instance.new("UICorner")
+plusC.Parent=plus
+plusC.CornerRadius=UDim.new(0,8)
+
+-- Кнопка FLY
+local MCont=Instance.new("Frame")
+MCont.Parent=Cont
+MCont.BackgroundTransparency=1
+MCont.Position=UDim2.new(0,115,0,20)
+MCont.Size=UDim2.new(0,70,0,30)
+
+onof.Parent=MCont
+onof.BackgroundColor3=Color3.fromRGB(50,200,100)
+onof.Size=UDim2.new(1,0,1,0)
+onof.Font=Enum.Font.GothamBold
+onof.Text="FLY"
+onof.TextColor3=Color3.fromRGB(255,255,255)
+onof.TextSize=18
+
+local onofC=Instance.new("UICorner")
+onofC.Parent=onof
+onofC.CornerRadius=UDim.new(0,10)
+
+local onofS=Instance.new("UIStroke")
+onofS.Parent=onof
+onofS.Color=Color3.fromRGB(255,255,255)
+onofS.Thickness=1.5
+
+-- CAR FLY секция
+CarFrame.Parent=Frame
+CarFrame.BackgroundTransparency=1
+CarFrame.Position=UDim2.new(0,10,0,130)
+CarFrame.Size=UDim2.new(1,-20,0,60)
+
+local CarFlyLabel=Instance.new("TextLabel")
+CarFlyLabel.Parent=CarFrame
+CarFlyLabel.BackgroundTransparency=1
+CarFlyLabel.Size=UDim2.new(1,0,0,15)
+CarFlyLabel.Font=Enum.Font.GothamBold
+CarFlyLabel.Text="CAR FLY V1"
+CarFlyLabel.TextColor3=Color3.fromRGB(255,200,100)
+CarFlyLabel.TextSize=12
+CarFlyLabel.TextXAlignment=Enum.TextXAlignment.Left
+
+-- Контейнер для кнопок CAR
+local CarSpeedButtons=Instance.new("Frame")
+CarSpeedButtons.Parent=CarFrame
+CarSpeedButtons.BackgroundTransparency=1
+CarSpeedButtons.Position=UDim2.new(0,0,0,20)
+CarSpeedButtons.Size=UDim2.new(0,105,0,30)
+
+-- Кнопка минус для CAR
+CarMinus.Parent=CarSpeedButtons
+CarMinus.BackgroundColor3=Color3.fromRGB(255,150,50)
+CarMinus.Position=UDim2.new(0,0,0,0)
+CarMinus.Size=UDim2.new(0,30,1,0)
+CarMinus.Font=Enum.Font.GothamBold
+CarMinus.Text="-"
+CarMinus.TextColor3=Color3.fromRGB(255,255,255)
+CarMinus.TextSize=20
+
+local CarMinusC=Instance.new("UICorner")
+CarMinusC.Parent=CarMinus
+CarMinusC.CornerRadius=UDim.new(0,8)
+
+-- Индикатор скорости для CAR
+CarSpeed.Parent=CarSpeedButtons
+CarSpeed.BackgroundColor3=Color3.fromRGB(30,30,40)
+CarSpeed.Position=UDim2.new(0,35,0,0)
+CarSpeed.Size=UDim2.new(0,35,1,0)
+CarSpeed.Font=Enum.Font.GothamBold
+CarSpeed.Text="1"
+CarSpeed.TextColor3=Color3.fromRGB(255,255,255)
+CarSpeed.TextSize=16
+CarSpeed.ClearTextOnFocus=false
+
+local CarSpeedC=Instance.new("UICorner")
+CarSpeedC.Parent=CarSpeed
+CarSpeedC.CornerRadius=UDim.new(0,8)
+
+local CarSpeedS=Instance.new("UIStroke")
+CarSpeedS.Parent=CarSpeed
+CarSpeedS.Color=Color3.fromRGB(255,200,100)
+CarSpeedS.Thickness=1
+
+-- Кнопка плюс для CAR
+CarPlus.Parent=CarSpeedButtons
+CarPlus.BackgroundColor3=Color3.fromRGB(150,100,255)
+CarPlus.Position=UDim2.new(0,75,0,0)
+CarPlus.Size=UDim2.new(0,30,1,0)
+CarPlus.Font=Enum.Font.GothamBold
+CarPlus.Text="+"
+CarPlus.TextColor3=Color3.fromRGB(255,255,255)
+CarPlus.TextSize=20
+
+local CarPlusC=Instance.new("UICorner")
+CarPlusC.Parent=CarPlus
+CarPlusC.CornerRadius=UDim.new(0,8)
+
+-- Кнопка CAR FLY
+local CarMCont=Instance.new("Frame")
+CarMCont.Parent=CarFrame
+CarMCont.BackgroundTransparency=1
+CarMCont.Position=UDim2.new(0,115,0,20)
+CarMCont.Size=UDim2.new(0,70,0,30)
+
+CarFly.Parent=CarMCont
+CarFly.BackgroundColor3=Color3.fromRGB(50,200,100)
+CarFly.Size=UDim2.new(1,0,1,0)
+CarFly.Font=Enum.Font.GothamBold
+CarFly.Text="FLY"
+CarFly.TextColor3=Color3.fromRGB(255,255,255)
+CarFly.TextSize=16
+
+local CarFlyC=Instance.new("UICorner")
+CarFlyC.Parent=CarFly
+CarFlyC.CornerRadius=UDim.new(0,10)
+
+local CarFlyS=Instance.new("UIStroke")
+CarFlyS.Parent=CarFly
+CarFlyS.Color=Color3.fromRGB(255,255,255)
+CarFlyS.Thickness=1.5
+
+-- Кнопки управления окном
+local Win=Instance.new("Frame")
+Win.Parent=Top
+Win.BackgroundTransparency=1
+Win.Position=UDim2.new(1,-80,0,10)
+Win.Size=UDim2.new(0,70,0,30)
+
+mini.Parent=Win
+mini.BackgroundColor3=Color3.fromRGB(255,200,50)
+mini.Size=UDim2.new(0,30,0,30)
+mini.Font=Enum.Font.GothamBold
+mini.Text="—"
+mini.TextSize=18
+mini.TextColor3=Color3.fromRGB(255,255,255)
+
+local miniC=Instance.new("UICorner")
+miniC.Parent=mini
+miniC.CornerRadius=UDim.new(0,8)
+
+mini2.Parent=Win
+mini2.BackgroundColor3=Color3.fromRGB(255,200,50)
+mini2.Size=UDim2.new(0,30,0,30)
+mini2.Font=Enum.Font.GothamBold
+mini2.Text="□"
+mini2.TextSize=16
+mini2.TextColor3=Color3.fromRGB(255,255,255)
+mini2.Visible=false
+
+local mini2C=Instance.new("UICorner")
+mini2C.Parent=mini2
+mini2C.CornerRadius=UDim.new(0,8)
+
+close.Parent=Win
+close.BackgroundColor3=Color3.fromRGB(255,70,70)
+close.Position=UDim2.new(0,40,0,0)
+close.Size=UDim2.new(0,30,0,30)
+close.Font=Enum.Font.GothamBold
+close.Text="X"
+close.TextSize=16
+close.TextColor3=Color3.fromRGB(255,255,255)
+
+local closeC=Instance.new("UICorner")
+closeC.Parent=close
+closeC.CornerRadius=UDim.new(0,8)
+
+-- Логика для FLY V4
+speeds=1
+local plr=game.Players.LocalPlayer
+nowe=false
+local flyActive = false
+local flyConnections = {}
+
+-- Логика для CAR FLY
+local carSpeeds=1
+local carFlyActive=false
+local carBV, carBG
+local carControlModule
+local carConnection
+
+-- Функция отключения всех функций полета
+local function DisableAllFlying()
+    -- Отключаем FLY V4
+    if nowe then
+        nowe = false
+        tpwalking = false
+        onof.BackgroundColor3 = Color3.fromRGB(50,200,100)
+        
+        if plr.Character and plr.Character:FindFirstChildOfClass("Humanoid") then
+            plr.Character.Humanoid.PlatformStand = false
+            plr.Character.Animate.Disabled = false
+        end
+        
+        -- Очищаем все подключения
+        for _, conn in pairs(flyConnections) do
+            if conn then
+                pcall(function() conn:Disconnect() end)
+            end
+        end
+        flyConnections = {}
+    end
+    
+    -- Отключаем CAR FLY
+    if carFlyActive then
+        carFlyActive = false
+        DisableCarFly()
+        CarFly.BackgroundColor3 = Color3.fromRGB(50,200,100)
+        CarFly.Text = "FLY"
+    end
+end
+
+-- Функции для CAR FLY
+local function EnableCarFly()
+    if not plr.Character or not plr.Character:FindFirstChild("HumanoidRootPart") then return end
+    
+    carControlModule = require(plr.PlayerScripts:WaitForChild("PlayerModule"):WaitForChild("ControlModule"))
+    
+    carBV = Instance.new("BodyVelocity")
+    carBV.Name = "CarFlyVelocity"
+    carBV.Parent = plr.Character.HumanoidRootPart
+    carBV.MaxForce = Vector3.new(0,0,0)
+    carBV.Velocity = Vector3.new()
+    
+    carBG = Instance.new("BodyGyro")
+    carBG.Name = "CarFlyGyro"
+    carBG.Parent = plr.Character.HumanoidRootPart
+    carBG.MaxTorque = Vector3.new(9e9,9e9,9e9)
+    carBG.P = 1000
+    carBG.D = 50
+    
+    carConnection = game:GetService("RunService").RenderStepped:Connect(function()
+        if not plr.Character or not plr.Character:FindFirstChild("HumanoidRootPart") then
+            DisableCarFly()
+            return
+        end
+        
+        local camera = workspace.CurrentCamera
+        local speed = tonumber(CarSpeed.Text) or 1
+        
+        if plr.Character.HumanoidRootPart:FindFirstChild("CarFlyVelocity") and plr.Character.HumanoidRootPart:FindFirstChild("CarFlyGyro") then
+            local VelocityHandler = plr.Character.HumanoidRootPart:FindFirstChild("CarFlyVelocity")
+            local GyroHandler = plr.Character.HumanoidRootPart:FindFirstChild("CarFlyGyro")
+            
+            VelocityHandler.MaxForce = Vector3.new(9e9,9e9,9e9)
+            GyroHandler.MaxTorque = Vector3.new(9e9,9e9,9e9)
+            GyroHandler.CFrame = camera.CFrame
+            
+            local direction = carControlModule:GetMoveVector()
+            local calculatedVelocity = Vector3.new()
+            
+            calculatedVelocity = calculatedVelocity 
+                + camera.CFrame.RightVector * direction.X * speed * 50
+                - camera.CFrame.LookVector * direction.Z * speed * 50
+            
+            VelocityHandler.Velocity = calculatedVelocity
+        end
+    end)
+end
+
+local function DisableCarFly()
+    if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+        if plr.Character.HumanoidRootPart:FindFirstChild("CarFlyVelocity") then
+            plr.Character.HumanoidRootPart:FindFirstChild("CarFlyVelocity"):Destroy()
+        end
+        if plr.Character.HumanoidRootPart:FindFirstChild("CarFlyGyro") then
+            plr.Character.HumanoidRootPart:FindFirstChild("CarFlyGyro"):Destroy()
+        end
+    end
+    if carConnection then
+        carConnection:Disconnect()
+        carConnection = nil
+    end
+end
+
+-- Уведомление
+game:GetService("StarterGui"):SetCore("SendNotification",{Title="Kernel Scripts",Text="FLY V4 + CAR FLY V1 Loaded",Duration=3})
+
+-- Логика FLY V4 (полностью сохранена из предыдущего скрипта)
+onof.MouseButton1Down:connect(function()
+    if nowe then
+        nowe=false
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,true)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,true)
+        plr.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+        onof.BackgroundColor3=Color3.fromRGB(50,200,100)
+    else
+        nowe=true
+        for i=1,speeds do
+            local conn = spawn(function()
+                local rs=game:GetService("RunService").Heartbeat
+                tpwalking=true
+                while tpwalking and rs:Wait() and plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid") do
+                    local hum=plr.Character:FindFirstChildWhichIsA("Humanoid")
+                    if hum and hum.MoveDirection.Magnitude>0 then
+                        plr.Character:TranslateBy(hum.MoveDirection)
+                    end
+                end
+            end)
+            table.insert(flyConnections, conn)
+        end
+        plr.Character.Animate.Disabled=true
+        for _,v in next,plr.Character:FindFirstChildOfClass("Humanoid"):GetPlayingAnimationTracks() do
+            v:AdjustSpeed(0)
+        end
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,false)
+        plr.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,false)
+        plr.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+        onof.BackgroundColor3=Color3.fromRGB(255,100,100)
+    end
+    
+    if plr.Character:FindFirstChildOfClass("Humanoid").RigType==Enum.HumanoidRigType.R6 then
+        local torso=plr.Character.Torso
+        local ctrl={f=0,b=0,l=0,r=0}
+        local last={f=0,b=0,l=0,r=0}
+        local ms=50
+        local s=0
+        local bg=Instance.new("BodyGyro",torso)
+        bg.P,bg.maxTorque=9e4,Vector3.new(9e9,9e9,9e9)
+        bg.cframe=torso.CFrame
+        local bv=Instance.new("BodyVelocity",torso)
+        bv.velocity,bv.maxForce=Vector3.new(0,0.1,0),Vector3.new(9e9,9e9,9e9)
+        if nowe then plr.Character.Humanoid.PlatformStand=true end
+        while nowe and plr.Character.Humanoid.Health>0 do
+            game:GetService("RunService").RenderStepped:Wait()
+            if ctrl.l+ctrl.r~=0 or ctrl.f+ctrl.b~=0 then
+                s=s+.5+(s/ms)
+                if s>ms then s=ms end
+            elseif s~=0 then s=s-1 if s<0 then s=0 end end
+            if ctrl.l+ctrl.r~=0 or ctrl.f+ctrl.b~=0 then
+                bv.velocity=((workspace.CurrentCamera.CFrame.lookVector*(ctrl.f+ctrl.b))+((workspace.CurrentCamera.CFrame*CFrame.new(ctrl.l+ctrl.r,(ctrl.f+ctrl.b)*.2,0).p)-workspace.CurrentCamera.CFrame.p))*s
+                last={f=ctrl.f,b=ctrl.b,l=ctrl.l,r=ctrl.r}
+            elseif s~=0 then
+                bv.velocity=((workspace.CurrentCamera.CFrame.lookVector*(last.f+last.b))+((workspace.CurrentCamera.CFrame*CFrame.new(last.l+last.r,(last.f+last.b)*.2,0).p)-workspace.CurrentCamera.CFrame.p))*s
+            else bv.velocity=Vector3.new(0,0,0) end
+            bg.cframe=workspace.CurrentCamera.CFrame*CFrame.Angles(-math.rad((ctrl.f+ctrl.b)*50*s/ms),0,0)
+        end
+        bg:Destroy() bv:Destroy()
+        plr.Character.Humanoid.PlatformStand=false
+        plr.Character.Animate.Disabled=false
+        tpwalking=false
+    else
+        local torso=plr.Character.UpperTorso
+        local ctrl={f=0,b=0,l=0,r=0}
+        local last={f=0,b=0,l=0,r=0}
+        local ms=50
+        local s=0
+        local bg=Instance.new("BodyGyro",torso)
+        bg.P,bg.maxTorque=9e4,Vector3.new(9e9,9e9,9e9)
+        bg.cframe=torso.CFrame
+        local bv=Instance.new("BodyVelocity",torso)
+        bv.velocity,bv.maxForce=Vector3.new(0,0.1,0),Vector3.new(9e9,9e9,9e9)
+        if nowe then plr.Character.Humanoid.PlatformStand=true end
+        while nowe and plr.Character.Humanoid.Health>0 do
+            wait()
+            if ctrl.l+ctrl.r~=0 or ctrl.f+ctrl.b~=0 then
+                s=s+.5+(s/ms)
+                if s>ms then s=ms end
+            elseif s~=0 then s=s-1 if s<0 then s=0 end end
+            if ctrl.l+ctrl.r~=0 or ctrl.f+ctrl.b~=0 then
+                bv.velocity=((workspace.CurrentCamera.CFrame.lookVector*(ctrl.f+ctrl.b))+((workspace.CurrentCamera.CFrame*CFrame.new(ctrl.l+ctrl.r,(ctrl.f+ctrl.b)*.2,0).p)-workspace.CurrentCamera.CFrame.p))*s
+                last={f=ctrl.f,b=ctrl.b,l=ctrl.l,r=ctrl.r}
+            elseif s~=0 then
+                bv.velocity=((workspace.CurrentCamera.CFrame.lookVector*(last.f+last.b))+((workspace.CurrentCamera.CFrame*CFrame.new(last.l+last.r,(last.f+last.b)*.2,0).p)-workspace.CurrentCamera.CFrame.p))*s
+            else bv.velocity=Vector3.new(0,0,0) end
+            bg.cframe=workspace.CurrentCamera.CFrame*CFrame.Angles(-math.rad((ctrl.f+ctrl.b)*50*s/ms),0,0)
+        end
+        bg:Destroy() bv:Destroy()
+        plr.Character.Humanoid.PlatformStand=false
+        plr.Character.Animate.Disabled=false
+        tpwalking=false
+    end
+end)
+
+-- Логика для FLY V4 (скорость)
+plus.MouseButton1Down:connect(function()
+    speeds=speeds+1
+    speed.Text=speeds
+    if nowe then
+        tpwalking=false
+        for i=1,speeds do
+            local conn = spawn(function()
+                local rs=game:GetService("RunService").Heartbeat
+                tpwalking=true
+                while tpwalking and rs:Wait() and plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid") do
+                    local hum=plr.Character:FindFirstChildWhichIsA("Humanoid")
+                    if hum and hum.MoveDirection.Magnitude>0 then
+                        plr.Character:TranslateBy(hum.MoveDirection)
+                    end
+                end
+            end)
+            table.insert(flyConnections, conn)
+        end
+    end
+end)
+
+mine.MouseButton1Down:connect(function()
+    if speeds==1 then
+        speed.Text='MIN'
+        wait(0.5)
+        speed.Text=speeds
+    else
+        speeds=speeds-1
+        speed.Text=speeds
+        if nowe then
+            tpwalking=false
+            for i=1,speeds do
+                local conn = spawn(function()
+                    local rs=game:GetService("RunService").Heartbeat
+                    tpwalking=true
+                    while tpwalking and rs:Wait() and plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid") do
+                        local hum=plr.Character:FindFirstChildWhichIsA("Humanoid")
+                        if hum and hum.MoveDirection.Magnitude>0 then
+                            plr.Character:TranslateBy(hum.MoveDirection)
+                        end
+                    end
+                end)
+                table.insert(flyConnections, conn)
+            end
+        end
+    end
+end)
+
+-- Логика для CAR FLY
+CarPlus.MouseButton1Click:Connect(function()
+    carSpeeds=carSpeeds+1
+    CarSpeed.Text=carSpeeds
+end)
+
+CarMinus.MouseButton1Click:Connect(function()
+    if carSpeeds>1 then
+        carSpeeds=carSpeeds-1
+        CarSpeed.Text=carSpeeds
+    else
+        CarSpeed.Text='MIN'
+        wait(0.5)
+        CarSpeed.Text=carSpeeds
+    end
+end)
+
+CarFly.MouseButton1Click:Connect(function()
+    if carFlyActive then
+        carFlyActive=false
+        DisableCarFly()
+        CarFly.BackgroundColor3=Color3.fromRGB(50,200,100)
+        CarFly.Text="FLY"
+    else
+        if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+            carFlyActive=true
+            EnableCarFly()
+            CarFly.BackgroundColor3=Color3.fromRGB(255,100,100)
+            CarFly.Text="STOP"
+        else
+            CarSpeed.Text="NO CAR"
+            wait(1)
+            CarSpeed.Text=carSpeeds
+        end
+    end
+end)
+
+-- Обработка смены персонажа
+plr.CharacterAdded:Connect(function()
+    wait(0.7)
+    if plr.Character then
+        plr.Character.Humanoid.PlatformStand=false
+        plr.Character.Animate.Disabled=false
+        if carFlyActive then
+            carFlyActive=false
+            CarFly.BackgroundColor3=Color3.fromRGB(50,200,100)
+            CarFly.Text="FLY"
+        end
+    end
+end)
+
+-- Управление окном
+close.MouseButton1Click:Connect(function()
+    DisableAllFlying() -- Отключаем все функции полета
+    main:Destroy()
+end)
+
+-- Добавляем обработчик уничтожения GUI
+main.Destroying:Connect(function()
+    DisableAllFlying() -- Отключаем все функции полета при уничтожении GUI
+end)
+
+-- Добавляем обработчик на случай, если игрок покидает игру
+game.Players.LocalPlayer:GetPropertyChangedSignal("Parent"):Connect(function()
+    if not game.Players.LocalPlayer.Parent then
+        DisableAllFlying() -- Отключаем все функции полета если игрок покидает игру
+    end
+end)
+
+mini.MouseButton1Click:Connect(function()
+    Cont.Visible=false
+    CarFrame.Visible=false
+    mini.Visible=false
+    mini2.Visible=true
+    Frame.Size=UDim2.new(0,280,0,60)
+    Top.Size=UDim2.new(1,0,1,0)
+end)
+
+mini2.MouseButton1Click:Connect(function()
+    Cont.Visible=true
+    CarFrame.Visible=true
+    mini.Visible=true
+    mini2.Visible=false
+    Frame.Size=UDim2.new(0,280,0,200)
+    Top.Size=UDim2.new(1,0,0,50)
+end)
